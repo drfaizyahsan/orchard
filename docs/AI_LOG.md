@@ -61,3 +61,19 @@ A running record of AI-assisted work on **orchard**: what was asked, what was de
 **Approved by owner:** the diagram (moving on to committing).
 
 **Next:** first commit of the docs; owner to settle open decisions (license, Python version, workflow).
+
+---
+
+### 2026-12-06: First push and command log
+
+**Asked:** Push the docs; explain the push workaround; keep a log of every command, starting from the GitHub connection setup.
+
+**Decided:**
+- Every shell command for the project is recorded in `docs/COMMAND_LOG.md`, with who ran it, why, and the result.
+- Plain `git push` fails because an older saved GitHub login is rejected. Each push uses the `gh` sign-in for that command only, so the owner's global git config stays unchanged.
+
+**AI did:** Committed `07dca94` and pushed `main`; the first push failed and the second succeeded with the workaround. Added `docs/COMMAND_LOG.md`, filled in from command #1.
+
+**Approved by owner:** the push.
+
+**Next:** owner decides on the license, Python version and workflow; then Phase 0 (scaffolding).
