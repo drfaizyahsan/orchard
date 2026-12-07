@@ -68,6 +68,10 @@ Every shell command run for **orchard**, starting from setting up the GitHub con
 | 29 | AI | `git add -A && uv run pre-commit run --all-files && git status --short` | Stage files and run every pre-commit hook once | ✅ All 10 hooks pass; 29 files staged, no generated files |
 | 30 | AI | `python3 - <<'EOF' … EOF` (moves the "Known issues" block to the end of `COMMAND_LOG.md`), then `git add -A && uv run pre-commit run --all-files` | Fix the file order (AI mistake #7) and re-check | ✅ 10 hooks pass |
 | 31 | AI | `cat >> docs/AI_LOG.md <<'EOF' … EOF` and a Python edit of `COMMAND_LOG.md` | Add the "AI mistakes" table and this row | ✅ |
+| 32 | AI | `git commit -F -` (message: `chore: scaffold monorepo tooling and CI (phase 0)`) | Commit Phase 0 | ✅ `b85ebf8` |
+| 33 | AI | `git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push -u origin phase-0/scaffolding` | Push the Phase 0 branch | ✅ Branch on GitHub |
+| 34 | AI | `gh workflow list --repo drfaizyahsan/orchard; gh run list --repo drfaizyahsan/orchard --limit 3` | Check whether GitHub sees the CI workflow | ℹ️ No workflows or runs yet: GitHub lists workflows only once they're on `main`, and CI runs only on pull requests and pushes to `main` |
+| 35 | AI | `python3 - <<'EOF' … EOF` (edits `AI_LOG.md` and `COMMAND_LOG.md`), then `git add -A && uv run pre-commit run --all-files && git status --short` | Add the end-of-day AI log entry and this row; re-check | ✅ |
 
 ## Known issues
 

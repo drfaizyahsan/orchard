@@ -103,6 +103,24 @@ A running record of AI-assisted work on **orchard**: what was asked, what was de
 
 ---
 
+### 2026-12-06: Phase 0 pushed; end of day
+
+**Asked:** Push Phase 0; is CI set up on GitHub? Don't open a pull request yet.
+
+**Decided:**
+- CI config is in the branch, but GitHub runs it only on pull requests and pushes to `main`, so no CI run has happened yet.
+- The pull request will be opened in the next session.
+
+**AI did:** Committed `b85ebf8` and pushed `phase-0/scaffolding`. Checked GitHub Actions (no workflows or runs yet, as expected). Logged commands #32–#34.
+
+**Approved by owner:** the push.
+
+**Status at end of day:** `main` has the docs; `phase-0/scaffolding` has Phase 0. No pull request yet. Everything passes locally.
+
+**Next (tomorrow):** open the Phase 0 pull request, so CI runs for the first time; owner reviews and merges; then Phase 1 (infrastructure).
+
+---
+
 ## AI mistakes
 
 A record of every AI mistake: what went wrong, its effect, the fix, and the lesson. Newest at the bottom.
