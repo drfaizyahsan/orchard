@@ -96,8 +96,10 @@ Each phase ends in something that works and can be shown. Each phase is develope
 - **Secrets:** none committed. `.env.example` only; real keys stay in a local `.env`, which git ignores.
 - **Defaults run offline:** the stand-in model and local services. CI never calls a paid API.
 
-## 5. Open decisions
+## 5. Decisions
 
-1. **License:** MIT (recommended, the simplest and most common for portfolio projects) or Apache-2.0.
-2. **Python version:** 3.12 (recommended for library support) or 3.13.
-3. **Workflow:** pull request for each phase (recommended, and it looks good on GitHub) or commit directly to `main`.
+Set to the recommended defaults in Phase 0; the owner can change them.
+
+1. **License:** MIT.
+2. **Python version:** 3.12.
+3. **Workflow:** one pull request for each phase, from a `phase-N/<name>` branch.

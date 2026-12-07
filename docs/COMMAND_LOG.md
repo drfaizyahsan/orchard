@@ -43,6 +43,32 @@ Every shell command run for **orchard**, starting from setting up the GitHub con
 | 14 | AI | `git push -u origin main` | Push to GitHub | ❌ `Invalid username or token`: git used an older saved login instead of the `gh` sign-in |
 | 15 | AI | `git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push -u origin main` | Push using the `gh` sign-in **for this command only** (global git config unchanged) | ✅ `main` pushed and tracking `origin/main` |
 
+### Command log commit
+
+| # | Who | Command | Purpose | Result |
+|---|---|---|---|---|
+| 16 | AI | `git add docs && git commit -F -` (message: `docs: add command log and update AI log`) | Commit the command log | ✅ `1d9b9ac` |
+| 17 | AI | `git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin main` | Push (same workaround as #15) | ✅ |
+
+### Phase 0: Scaffolding (branch `phase-0/scaffolding`)
+
+| # | Who | Command | Purpose | Result |
+|---|---|---|---|---|
+| 18 | AI | `git switch -c phase-0/scaffolding && mkdir -p sdk/src/orchard sdk/tests web/src/test .github/workflows && uv --version && npm --version` | Create the phase branch and base folders; check tool versions | ✅ uv 0.11.29, npm 11.17.0 |
+| 19 | AI | `touch sdk/src/orchard/py.typed && echo "3.12" > .python-version && uv sync` | Mark the SDK as typed, pin Python 3.12, install the Python workspace | ✅ `.venv` created, `uv.lock` written |
+| 20 | AI | `uv run ruff check . && uv run ruff format --check . && uv run mypy && uv run pytest -q` | First Python check | ✅ 1 test passed (one pytest-asyncio warning, fixed in config) |
+| 21 | AI | `cd web && npm init -y && npm pkg set … && npm install react react-dom && npm install -D vite … typescript@latest …` | Create the web package and install tools | ❌ `ERESOLVE`: TypeScript 7 is newer than typescript-eslint supports (`<6.1.0`) |
+| 22 | AI | `grep … ~/.npm/_logs/…-eresolve-report.txt` | Read the dependency conflict report | ℹ️ Conflict found: typescript-eslint vs TypeScript 7 |
+| 23 | AI | `npm pkg set private=true --json && npm install -D … "typescript@~6.0" …` | Install frontend tools with TypeScript pinned to 6.0 | ✅ 0 vulnerabilities |
+| 24 | AI | `npm pkg set scripts.dev=… scripts.build=… scripts.lint=… scripts.typecheck=… scripts.test=… engines.node=">=24"` | Add npm scripts | ✅ |
+| 25 | AI | `grep … node_modules/@testing-library/jest-dom/{package.json,README.md}` | Check how jest-dom 8 works with Vitest | ℹ️ `@testing-library/jest-dom/vitest` |
+| 26 | AI | `npm run lint && npm run typecheck && npm test && npm run build` | First web check | ✅ 1 test passed, build OK |
+| 27 | AI | `echo "26" > .nvmrc` | Pin the Node version CI uses | ✅ |
+| 28 | AI | `make check` | Run everything CI runs | ✅ Python and web lint, types and tests pass |
+| 29 | AI | `git add -A && uv run pre-commit run --all-files && git status --short` | Stage files and run every pre-commit hook once | ✅ All 10 hooks pass; 29 files staged, no generated files |
+| 30 | AI | `python3 - <<'EOF' … EOF` (moves the "Known issues" block to the end of `COMMAND_LOG.md`), then `git add -A && uv run pre-commit run --all-files` | Fix the file order (AI mistake #7) and re-check | ✅ 10 hooks pass |
+| 31 | AI | `cat >> docs/AI_LOG.md <<'EOF' … EOF` and a Python edit of `COMMAND_LOG.md` | Add the "AI mistakes" table and this row | ✅ |
+
 ## Known issues
 
 - **Plain `git push` fails:** an older saved GitHub login is rejected. Workaround: command #15. Permanent fix, if the owner chooses: `gh auth setup-git`. It makes `gh` the login source for github.com in the global git config, which affects every repo on this Mac.
