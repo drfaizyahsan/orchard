@@ -92,6 +92,22 @@ Every shell command run for **orchard**, starting from setting up the GitHub con
 | 46 | AI | `sed -n 40,47p docs/PLAN.md && ls .github && cat .github/pull_request_template.md` | Read the docs tree and pull request template | ℹ️ |
 | 47 | AI | `python3 - <<'EOF' … EOF` (edits `PLAN.md`, `README.md`, `AI_LOG.md`), then `git diff --stat` | Add the new docs to the plan's tree and the README; add today's AI log entry | ✅ |
 
+### Fix Phase 0 CI (branch `phase-0/scaffolding`)
+
+| # | Who | Command | Purpose | Result |
+|---|---|---|---|---|
+| 48 | AI | `git status -sb && git log --oneline -8 --all --decorate && gh pr list --state all --limit 5; tail -40 docs/AI_LOG.md` | Check project status | ℹ️ PR #1 open |
+| 49 | AI | `gh pr checks 1; gh pr view 1 --json …` | Check CI and review state of PR #1 | ❌ Python job failed; Web passed |
+| 50 | AI | `gh run view 49058064443 --log-failed \| tail -30` | Read the failed CI log | ℹ️ `ruff format --check .` fails on Python blocks in a markdown file |
+| 51 | AI | `uv run ruff format --check .` (with `head`/`grep`), `uv run ruff --version` | Reproduce locally and find the file | ℹ️ `docs/design.md`; ruff 0.17.6 formats Python blocks in markdown |
+| 52 | AI | `uv run ruff format docs/design.md && uv run ruff format --check . && uv run ruff check .` | Reformat the design doc (owner chose this over excluding `*.md`) and re-run the CI checks | ✅ All checks passed |
+| 53 | AI | `sed -n 80,110p docs/COMMAND_LOG.md; grep -n -A3 ruff .pre-commit-config.yaml; git diff docs/design.md` | Read the log format, the pre-commit hook and the diff | ℹ️ Pre-commit ruff hooks only run on `.py` files, so #44 missed it |
+| 54 | AI | `uv run pre-commit run --files docs/design.md docs/AI_LOG.md docs/COMMAND_LOG.md; uv run ruff format --check . && git diff --stat` | Check the changed docs | ✅ |
+| 55 | AI | `sed -n 15,28p .pre-commit-config.yaml` | Read the ruff hooks | ℹ️ |
+| 56 | AI | `uv run ruff check docs/design.md; uv run ruff format --check docs/design.md README.md` | See how each ruff command treats markdown | ℹ️ `check` skips `.md` ("No Python files found"); `format` checks it, so only the format hook is widened |
+| 57 | AI | `uv run pre-commit run ruff-format --all-files; uv run pre-commit run check-yaml --files .pre-commit-config.yaml` | Test the widened `ruff-format` hook (`types_or: [python, markdown]`) | ✅ Passed |
+| 58 | AI | `uv run pre-commit run --all-files; uv run ruff format --check . && uv run ruff check . && git diff --stat` | Final check before the commit | ✅ All hooks and CI ruff checks pass |
+
 ## Known issues
 
 - **Plain `git push` fails:** an older saved GitHub login is rejected. Workaround: command #15. Permanent fix, if the owner chooses: `gh auth setup-git`. It makes `gh` the login source for github.com in the global git config, which affects every repo on this Mac.

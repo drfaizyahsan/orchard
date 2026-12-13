@@ -24,7 +24,7 @@ repos:
         name: ruff format
         entry: uv run ruff format
         language: system
-        types: [python]
+        types_or: [python, markdown]  # ruff formats Python blocks in .md too (CI checks them)
       - id: web-lint
         name: eslint (web)
         entry: bash -c 'cd web && npx eslint .'

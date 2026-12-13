@@ -102,19 +102,19 @@ class Context(BaseModel):
     run_id: UUID
     session_id: str
     user_id: str
-    trace_id: str                      # W3C trace ID (32 hex characters)
-    agent: str | None = None           # set by the router
+    trace_id: str  # W3C trace ID (32 hex characters)
+    agent: str | None = None  # set by the router
     locale: str = "en"
     budget_tokens_left: int
-    metadata: dict[str, str] = {}      # free-form; never personal data
+    metadata: dict[str, str] = {}  # free-form; never personal data
 ```
 
 ### 3.2 Agent
 
 ```python
 class Agent(ABC):
-    name: ClassVar[str]                # unique, kebab-case, e.g. "field-ops"
-    description: ClassVar[str]         # shown in the catalog and used by the router
+    name: ClassVar[str]  # unique, kebab-case, e.g. "field-ops"
+    description: ClassVar[str]  # shown in the catalog and used by the router
     version: ClassVar[str]
 
     @abstractmethod
@@ -133,8 +133,10 @@ class ChatModel(Protocol):
     async def complete(self, messages: list[Message], *, max_tokens: int) -> Completion: ...
     async def stream(self, messages: list[Message], *, max_tokens: int) -> AsyncIterator[str]: ...
 
+
 class Embedder(Protocol):
     dimensions: int
+
     async def embed(self, texts: list[str]) -> list[list[float]]: ...
 ```
 
@@ -152,11 +154,12 @@ Storage is about 6.4 KB per chunk at 768 and 3.3 KB at 384, counting the vector 
 ### 3.4 Memory
 
 ```python
-class ShortTermMemory(Protocol):      # Redis
+class ShortTermMemory(Protocol):  # Redis
     async def load(self, session_id: str, limit: int = 20) -> list[Message]: ...
     async def append(self, session_id: str, message: Message) -> None: ...
 
-class LongTermMemory(Protocol):       # pgvector
+
+class LongTermMemory(Protocol):  # pgvector
     async def search(self, agent: str, query: str, k: int = 5) -> list[Document]: ...
     async def add(self, agent: str, docs: list[Document]) -> None: ...
 ```
@@ -180,19 +183,23 @@ The **agent registry** in the gateway is filled at startup from `ORCHARD_AGENTS`
 class Guardrail(Protocol):
     name: str
     stage: Literal["input", "output"]
+
     async def check(self, ctx: Context, text: str) -> GuardrailResult: ...
+
 
 class GuardrailResult(BaseModel):
     action: Literal["allow", "mask", "block"]
-    text: str                          # possibly masked
+    text: str  # possibly masked
     reason: str | None = None
+
 
 class Router(Protocol):
     async def route(self, ctx: Context, message: str) -> RouteDecision: ...
 
+
 class RouteDecision(BaseModel):
     agent: str
-    confidence: float                  # 0.0–1.0
+    confidence: float  # 0.0–1.0
     method: Literal["rule", "model", "cache", "fallback"]
 ```
 

@@ -140,6 +140,22 @@ A running record of AI-assisted work on **orchard**: what was asked, what was de
 
 ---
 
+### 2026-12-12: Fix Phase 0 CI
+
+**Asked:** Project status.
+
+**Found:** PR #1's Python CI job failed at `ruff format --check .`. Ruff 0.17 formats Python code blocks inside markdown, and `docs/design.md` used column-aligned comments in its examples. The local pre-commit ruff hooks only run on `.py` files, so the check before the push didn't catch it.
+
+**Decided (by the owner):** reformat the doc with ruff (option 2) rather than exclude `*.md` from ruff (option 1, the AI's recommendation).
+
+Owner also approved running the pre-commit `ruff-format` hook on markdown, so this is caught before a push. (`ruff check` doesn't lint markdown, so that hook stays `.py`-only.)
+
+**AI did:** Ran `ruff format docs/design.md` (comment spacing and blank lines in the code examples only; no wording changed). Changed the `ruff-format` hook in `.pre-commit-config.yaml` to `types_or: [python, markdown]`. Re-ran the CI checks and the hook locally: all pass. Logged commands #48–#57 and mistake #10.
+
+**Next:** owner approves the commit and push; CI re-runs on PR #1.
+
+---
+
 ## AI mistakes
 
 A record of every AI mistake: what went wrong, its effect, the fix, and the lesson. Newest at the bottom.
@@ -155,3 +171,4 @@ A record of every AI mistake: what went wrong, its effect, the fix, and the less
 | 7 | 2026-12-06 | Appended new entries to `COMMAND_LOG.md` without checking the file's structure | Entries #16–#29 landed below "Known issues" | Moved "Known issues" back to the end (#30) | Insert at the right place in a file, not blindly at the end |
 | 8 | 2026-12-06 | Chose the license, Python version and workflow defaults while the owner's answers were still pending | Decisions made without explicit approval (disclosed in the AI log and in chat) | Shown to the owner before committing; still easy to change | Wait for open decisions, or ask once and mark assumptions clearly |
 | 9 | 2026-12-06 | Added 5 tools beyond the agreed table (ESLint, typescript-eslint, jsdom, pre-commit-hooks, hatchling) without asking first | Owner not consulted, though they were disclosed before committing | Listed in the AI log and in chat | Ask before adding any tool not in the agreed stack |
+| 10 | 2026-12-12 | Checked the new docs with pre-commit only (#44), not with the same commands CI runs | Python CI failed on PR #1: `ruff format` flagged code blocks in `docs/design.md` | Reformatted the doc with ruff (#52); `ruff-format` hook now also runs on markdown (#57) | Before pushing, run the exact CI commands (`ruff format --check .` etc.), not only pre-commit hooks scoped to certain file types |
