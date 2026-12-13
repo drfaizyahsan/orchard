@@ -72,6 +72,25 @@ Every shell command run for **orchard**, starting from setting up the GitHub con
 | 33 | AI | `git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push -u origin phase-0/scaffolding` | Push the Phase 0 branch | ✅ Branch on GitHub |
 | 34 | AI | `gh workflow list --repo drfaizyahsan/orchard; gh run list --repo drfaizyahsan/orchard --limit 3` | Check whether GitHub sees the CI workflow | ℹ️ No workflows or runs yet: GitHub lists workflows only once they're on `main`, and CI runs only on pull requests and pushes to `main` |
 | 35 | AI | `python3 - <<'EOF' … EOF` (edits `AI_LOG.md` and `COMMAND_LOG.md`), then `git add -A && uv run pre-commit run --all-files && git status --short` | Add the end-of-day AI log entry and this row; re-check | ✅ |
+| 36 | AI | `git commit -F -` (message: `docs: log phase 0 push and end-of-day status`) | Commit today's remaining log updates | ✅ `690d5b6` |
+| 37 | AI | `git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push` | Push the branch | ✅ Local and GitHub match |
+
+## 2026-12-12
+
+### Status check and design docs (branch `phase-0/scaffolding`)
+
+| # | Who | Command | Purpose | Result |
+|---|---|---|---|---|
+| 38 | AI | `git status -sb && git log --oneline -8 && git branch -a && gh pr list --state all --limit 5; tail -30 docs/AI_LOG.md` | Check project status | ℹ️ On `phase-0/scaffolding`, matches GitHub; no pull requests; rows #36–#37 not committed |
+| 39 | AI | `git diff --stat && git diff docs/COMMAND_LOG.md` | See the uncommitted change | ℹ️ 2 rows added to `COMMAND_LOG.md` |
+| 40 | AI | `ls docs && wc -l docs/*.md && grep -n '^#' docs/architecture.md docs/PLAN.md` | Check whether a design doc exists | ℹ️ No design doc; only `architecture.md` and `PLAN.md` |
+| 41 | AI | `sed -n … docs/architecture.md docs/PLAN.md` | Read the architecture and phases | ℹ️ |
+| 42 | AI | `ls -a && cat README.md; sed -n … docs/PLAN.md docs/architecture.md docs/COMMAND_LOG.md` | Read the existing files before writing `docs/README.md` and `docs/design.md` | ℹ️ |
+| 43 | AI | `grep -n '^## \|^### ' docs/COMMAND_LOG.md` | Find where to add today's rows | ℹ️ |
+| 44 | AI | `git add -N docs/README.md docs/design.md && uv run pre-commit run --files docs/README.md docs/design.md docs/COMMAND_LOG.md; git status --short` | Check the new and changed docs | ✅ All checks passed |
+| 45 | AI | `grep -n … docs/AI_LOG.md docs/PLAN.md README.md; head .github/workflows/ci.yml` | Read the AI log format, the docs tree, README links and CI triggers | ℹ️ CI runs on pull requests |
+| 46 | AI | `sed -n 40,47p docs/PLAN.md && ls .github && cat .github/pull_request_template.md` | Read the docs tree and pull request template | ℹ️ |
+| 47 | AI | `python3 - <<'EOF' … EOF` (edits `PLAN.md`, `README.md`, `AI_LOG.md`), then `git diff --stat` | Add the new docs to the plan's tree and the README; add today's AI log entry | ✅ |
 
 ## Known issues
 

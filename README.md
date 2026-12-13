@@ -26,6 +26,7 @@ flowchart LR
 ```
 
 Full diagrams and the request lifecycle: [`docs/architecture.md`](docs/architecture.md).
+Interfaces, contracts and data model: [`docs/design.md`](docs/design.md). Every doc and its purpose: [`docs/README.md`](docs/README.md).
 
 ## Stack
 
@@ -75,7 +76,7 @@ Run `make` with no target to list every command.
 ```text
 sdk/        orchard-sdk: the platform SDK
 web/        React workflow UI
-docs/       plan, architecture, AI log, command log
+docs/       plan, architecture, design, AI log, command log
 .github/    CI workflows
 ```
 

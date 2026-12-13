@@ -40,9 +40,11 @@ orchard/
 │   ├── otel/                 # OpenTelemetry Collector config (Datadog example included)
 │   └── grafana/              # pre-loaded dashboards
 ├── docs/
+│   ├── README.md             # index: every doc and its purpose
 │   ├── AI_LOG.md
 │   ├── PLAN.md
 │   ├── architecture.md       # Mermaid diagrams
+│   ├── design.md             # interfaces, contracts, data model, rules
 │   └── adr/                  # architecture decision records
 ├── .github/workflows/        # CI: lint, types, tests, evals, Docker image builds
 ├── Makefile                  # `make up`, `make test`, `make eval`, `make demo`

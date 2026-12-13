@@ -121,6 +121,25 @@ A running record of AI-assisted work on **orchard**: what was asked, what was de
 
 ---
 
+### 2026-12-12: Docs index and design doc
+
+**Asked:** Project status; is there a design doc? Create a docs README with a short summary and a table of docs, and a design doc covering interfaces, contracts, data model, rules and an architecture block. Questions on embedding size, `agronomy-advisor`, and limits when Redis is down. Compared Orchard against a Bedrock-based project table; owner chose to leave that out and keep going.
+
+**Decided (by the owner):**
+1. **Embedding size:** both 384 and 768, chosen per agent through its manifest; 768 by default.
+2. **Unclear questions:** go to `agronomy-advisor`; the answer ends with a "Does this help?" follow-up, only for unclear questions.
+3. **Limits when Redis is down:** backup counter in the gateway; budgets block for paid models after 5 minutes of outage. (The AI first proposed simply allowing requests; changed after pointing out the cost risk.)
+4. **Long-running jobs:** the agent declares `long_running` in its manifest.
+5. **`/v1/` in URLs:** from the start.
+
+**AI did:** Added `docs/README.md` (docs index) and `docs/design.md` (Phases 2–5). Put the 5 decisions into the design doc. Added both docs to the `PLAN.md` tree and linked them from the top-level README. Logged commands #38–#44.
+
+**Approved by owner:** the drafts, the 5 decisions, the commit, the push and opening the Phase 0 pull request.
+
+**Next:** CI runs on the pull request; owner reviews and merges; then Phase 1 (infrastructure).
+
+---
+
 ## AI mistakes
 
 A record of every AI mistake: what went wrong, its effect, the fix, and the lesson. Newest at the bottom.
